@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+  font-family: 'Comic Sans MS', 'Poppins', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.section {
+  display: none;
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  max-width: 90%;
+}
+
+.section.active {
+  display: block;
+}
+
+button {
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.yes {
+  background: #ff4d88;
+  color: white;
+}
+
+.no {
+  background: #ddd;
+}
+
+/* 🐼 Panda */
+.panda {
+  font-size: 6rem;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.heart {
+  font-size: 2rem;
+  color: #ff4d88;
+}
+
+/* 🚐 Van */
+.van {
+  font-size: 5rem;
+  animation: driveIn 2s ease forwards;
+}
+
+@keyframes driveIn {
+  from { transform: translateX(-120vw); }
+  to { transform: translateX(0); }
+}
+
+/* 🎁 Gifts */
+.gifts {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.gift {
+  font-size: 3rem;
+  cursor: pointer;
+  animation: pop 0.6s ease forwards;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* 💐 Flowers */
+.flowers {
+  font-size: 3rem;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 90%;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1 -->
+<div class="section active" id="scene1">
+  <h1>Will you be my Valentine,<br>my cuteee chirkut? 💕</h1>
+  <button class="yes" onclick="nextScene('scene1','scene2')">YES 💖</button>
+  <button class="no">NO 😒</button>
+</div>
+
+<!-- SCENE 2 : PANDA -->
+<div class="section" id="scene2">
+  <h2>I made something special for you…<br>do you wanna see it? 🥺</h2>
+  <div class="panda">🐼</div>
+  <div class="heart">❤️ I LOVE YOU ❤️</div>
+  <button class="yes" onclick="nextScene('scene2','scene3')">YES 💕</button>
+  <button class="no">NO 😝</button>
+</div>
+
+<!-- SCENE 3 : VAN + GIFTS -->
+<div class="section" id="scene3">
+  <h2>Special delivery for you 🎁</h2>
+  <div class="van">🚐💗</div>
+
+  <div class="gifts">
+    <div class="gift" onclick="openGift(1)">🎁</div>
+    <div class="gift" onclick="openGift(2)">🎁</div>
+    <div class="gift" onclick="openGift(3)">🎁</div>
+    <div class="gift" onclick="openGift(4)">🎁</div>
+  </div>
+</div>
+
+<!-- GIFT MODAL -->
+<div class="modal" id="giftModal">
+  <div class="modal-content" id="giftContent"></div>
+</div>
+
+<script>
+function nextScene(current, next) {
+  document.getElementById(current).classList.remove("active");
+  document.getElementById(next).classList.add("active");
+}
+
+function openGift(num) {
+  const modal = document.getElementById("giftModal");
+  const content = document.getElementById("giftContent");
+
+  if (num === 1) {
+    content.innerHTML = `
+      <h2>For you 💐</h2>
+      <div class="flowers">💐🌸🌷🌹</div>
+      <p>You make my world bloom 🌸</p>
+      <button onclick="closeGift()">Close</button>`;
+  }
+
+  if (num === 2) {
+    content.innerHTML = `
+      <h2>Our moments 🥰</h2>
+      <p>Every laugh, every smile, every memory with you 💕</p>
+      <button onclick="closeGift()">Close</button>`;
+  }
+
+  if (num === 3) {
+    content.innerHTML = `
+      <h2>Reasons I love you 😘</h2>
+      <ul>
+        <li>You’re my cuteee chirkut 🥹</li>
+        <li>You make everything better</li>
+        <li>You feel like home ❤️</li>
+      </ul>
+      <button onclick="closeGift()">Close</button>`;
+  }
+
+  if (num === 4) {
+    content.innerHTML = `
+      <h2>Always & Forever ❤️</h2>
+      <p>No matter what happens,<br>I choose you. Always.</p>
+      <button onclick="closeGift()">Close</button>`;
+  }
+
+  modal.style.display = "flex";
+}
+
+function closeGift() {
+  document.getElementById("giftModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
